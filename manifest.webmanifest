@@ -1,0 +1,25 @@
+{
+  "name": "Emoji",
+  "short_name": "Emoji",
+  "description": "依情緒與用途瀏覽、搜尋、複製 Emoji 與顏文字，並在融合桌組合 Emoji Kitchen 融合圖。",
+  "lang": "zh-Hant",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#dbeafe",
+  "theme_color": "#dbeafe",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
