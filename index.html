@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Emoji 261233 · Made by Ditto — 單一 HTML 檔，直接放 GitHub Pages（或任何靜態空間）即可用；
+<!-- Emoji 261234 · Made by Ditto — 單一 HTML 檔，直接放 GitHub Pages（或任何靜態空間）即可用；
      收藏／常用／自製／已移除存在該瀏覽器的 localStorage，融合圖連 Google Emoji Kitchen CDN。
      這份 index.html 是未壓縮版：程式碼可讀、變數名正常，改版請改原始碼再重新打包（見 README）。 -->
 <html lang="zh-Hant">
@@ -1458,26 +1458,6 @@ body {
   }
 }
 
-/* 成品區標題＋搜尋吸頂：貼在融合桌 sticky 標頭（安全區＋56px）正下方，
-   往下滑成品時不被滑掉；底色不透明，卡片從下面滑過去 */
-.recipes-sticky {
-  position: sticky;
-  top: calc(env(safe-area-inset-top, 0px) + 56px);
-  z-index: 9;
-  margin: 8px -12px 0;
-  padding: 8px 12px 8px;
-  background: var(--fusion-bg);
-}
-
-/* 成品卡長按選單按鈕：按下有回饋，看得出是按鈕 */
-.lp-menu-btn {
-  cursor: pointer;
-  font-weight: 700;
-}
-.lp-menu-btn:active {
-  filter: brightness(0.94);
-}
-
 @keyframes lpGrowR {
   from {
     clip-path: inset(0 100% 0 0);
@@ -1524,6 +1504,24 @@ body {
   [data-lp-grow] {
     animation: none !important;
   }
+}
+
+.recipes-sticky {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px)  + 56px);
+  z-index: 9;
+  background: var(--fusion-bg);
+  margin: 8px -12px 0;
+  padding: 8px 12px;
+}
+
+.lp-menu-btn {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.lp-menu-btn:active {
+  filter: brightness(.94);
 }
 
 @property --tw-translate-x {
@@ -27648,7 +27646,7 @@ Error generating stack: ` + x.message + `
   }
 
   // src/version.ts
-  var VERSION_NOTE = "261233 · Made by Ditto";
+  var VERSION_NOTE = "261234 · Made by Ditto";
 
   // src/Fusion.tsx
   var jsx_runtime = __toESM(require_jsx_runtime(), 1);
@@ -28073,10 +28071,10 @@ Error generating stack: ` + x.message + `
                     }),
                     /* @__PURE__ */ jsx_runtime.jsx("button", {
                       type: "button",
-                      "aria-label": result?.status === "ok" ? `複製組合 ${a}${b}` : "融合結果",
+                      "aria-label": result?.status === "ok" ? `複製融合圖 ${a}${b}` : "融合結果",
                       onClick: () => {
                         if (result?.status === "ok")
-                          onCopyFusion(a, b);
+                          onCopyFusion(a, b, resultUrl);
                       },
                       className: "flex h-[72px] w-[72px] items-center justify-center rounded-xl bg-[var(--surface)]",
                       style: { minHeight: 72 },
@@ -28236,33 +28234,33 @@ Error generating stack: ` + x.message + `
                     }),
                     /* @__PURE__ */ jsx_runtime.jsxs("div", {
                       className: "relative",
-                  children: [
-                    /* @__PURE__ */ jsx_runtime.jsx("input", {
-                      "aria-label": "搜尋成品",
-                      "data-search-input": true,
-                      value: query,
-                      onFocus: (e) => {
-                        pinRecipes();
-                        const input = e.currentTarget;
-                        setTimeout(() => {
-                          if (document.activeElement === input)
+                      children: [
+                        /* @__PURE__ */ jsx_runtime.jsx("input", {
+                          "aria-label": "搜尋成品",
+                          "data-search-input": true,
+                          value: query,
+                          onFocus: (e) => {
                             pinRecipes();
-                        }, 350);
-                      },
-                      onChange: (e) => setQuery(e.target.value),
-                      onKeyDown: (e) => {
-                        if (e.key === "Escape")
-                          setQuery("");
-                      },
-                      className: "h-9 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 pr-9 text-sm outline-none placeholder:text-[var(--dim)] focus:border-[var(--accent)]",
-                      style: { minHeight: 36 }
-                    }),
-                    searching && /* @__PURE__ */ jsx_runtime.jsx("button", {
-                      type: "button",
-                      "aria-label": "清除搜尋",
-                      onClick: () => setQuery(""),
-                      className: "absolute right-1 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[var(--dim)]",
-                      style: { minHeight: 28 },
+                            const input = e.currentTarget;
+                            setTimeout(() => {
+                              if (document.activeElement === input)
+                                pinRecipes();
+                            }, 350);
+                          },
+                          onChange: (e) => setQuery(e.target.value),
+                          onKeyDown: (e) => {
+                            if (e.key === "Escape")
+                              setQuery("");
+                          },
+                          className: "h-9 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 pr-9 text-sm outline-none placeholder:text-[var(--dim)] focus:border-[var(--accent)]",
+                          style: { minHeight: 36 }
+                        }),
+                        searching && /* @__PURE__ */ jsx_runtime.jsx("button", {
+                          type: "button",
+                          "aria-label": "清除搜尋",
+                          onClick: () => setQuery(""),
+                          className: "absolute right-1 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[var(--dim)]",
+                          style: { minHeight: 28 },
                           children: "✕"
                         })
                       ]
@@ -28365,8 +28363,8 @@ Error generating stack: ` + x.message + `
       children: [
         /* @__PURE__ */ jsx_runtime.jsxs("button", {
           type: "button",
-          "aria-label": `複製 ${item.label} ${parts.join("加")}（長按存圖或移除）`,
-          onClick: () => onCopy(item),
+          "aria-label": `複製融合圖 ${item.label} ${parts.join("加")}（長按存圖或移除）`,
+          onClick: () => onCopy(item, src),
           className: "flex w-full flex-col items-center pt-0.5",
           children: [
             src && imgOk ? /* @__PURE__ */ jsx_runtime.jsx("img", {
@@ -28562,6 +28560,45 @@ Error generating stack: ` + x.message + `
       return ok;
     }
   }
+  async function copyFusionImageOrText(imgSrc, text) {
+    if (imgSrc && navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
+      const fetchPng = async () => {
+        const res = await fetch(imgSrc);
+        if (!res.ok)
+          throw new Error(String(res.status));
+        const blob = await res.blob();
+        if (blob.type && blob.type !== "image/png")
+          throw new Error(blob.type);
+        return blob.type === "image/png" ? blob : new Blob([blob], { type: "image/png" });
+      };
+      const pngPromise = fetchPng();
+      pngPromise.catch(() => {});
+      let item = null;
+      try {
+        item = new ClipboardItem({ "image/png": pngPromise });
+      } catch {
+        item = null;
+      }
+      if (item) {
+        try {
+          await navigator.clipboard.write([item]);
+          return true;
+        } catch {
+          return copyText(text);
+        }
+      }
+      try {
+        const blob = await pngPromise;
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": blob })
+        ]);
+        return true;
+      } catch {
+        return copyText(text);
+      }
+    }
+    return copyText(text);
+  }
   function App() {
     useBlurSearchOnScroll();
     const queryClient = useQueryClient();
@@ -28663,8 +28700,8 @@ Error generating stack: ` + x.message + `
         recordRecent.mutate(item.id);
       }
     }
-    async function handleCopyFusion(a, b) {
-      const ok = await copyText(`${a}${b}`);
+    async function handleCopyFusion(a, b, imgSrc) {
+      const ok = await copyFusionImageOrText(imgSrc, `${a}${b}`);
       if (!ok) {
         showToast("複製失敗");
         return;
@@ -28713,11 +28750,11 @@ Error generating stack: ` + x.message + `
     handlersRef.current = { handleCopy, handleStar, handleCopyFusion, handleRemoveRecipe };
     const stableCopy = import_react4.useCallback((item, text) => void handlersRef.current.handleCopy(item, text), []);
     const stableStar = import_react4.useCallback((item) => handlersRef.current.handleStar(item), []);
-    const stableCopyRecipe = import_react4.useCallback((item) => {
+    const stableCopyRecipe = import_react4.useCallback((item, imgSrc) => {
       const [a = "", b = ""] = item.emoji.split("＋");
-      handlersRef.current.handleCopyFusion(a, b);
+      handlersRef.current.handleCopyFusion(a, b, imgSrc);
     }, []);
-    const stableCopyFusion = import_react4.useCallback((a, b) => void handlersRef.current.handleCopyFusion(a, b), []);
+    const stableCopyFusion = import_react4.useCallback((a, b, imgSrc) => void handlersRef.current.handleCopyFusion(a, b, imgSrc), []);
     const stableRemoveRecipe = import_react4.useCallback((recipe) => handlersRef.current.handleRemoveRecipe(recipe), []);
     function openFusion() {
       setFusionMounted(true);
