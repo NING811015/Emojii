@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Emoji 261231 · Made by Ditto — 單一 HTML 檔，直接放 GitHub Pages（或任何靜態空間）即可用；
+<!-- Emoji 261233 · Made by Ditto — 單一 HTML 檔，直接放 GitHub Pages（或任何靜態空間）即可用；
      收藏／常用／自製／已移除存在該瀏覽器的 localStorage，融合圖連 Google Emoji Kitchen CDN。
      這份 index.html 是未壓縮版：程式碼可讀、變數名正常，改版請改原始碼再重新打包（見 README）。 -->
 <html lang="zh-Hant">
@@ -1456,6 +1456,26 @@ body {
     user-select: none;
     -webkit-user-select: none;
   }
+}
+
+/* 成品區標題＋搜尋吸頂：貼在融合桌 sticky 標頭（安全區＋56px）正下方，
+   往下滑成品時不被滑掉；底色不透明，卡片從下面滑過去 */
+.recipes-sticky {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 56px);
+  z-index: 9;
+  margin: 8px -12px 0;
+  padding: 8px 12px 8px;
+  background: var(--fusion-bg);
+}
+
+/* 成品卡長按選單按鈕：按下有回饋，看得出是按鈕 */
+.lp-menu-btn {
+  cursor: pointer;
+  font-weight: 700;
+}
+.lp-menu-btn:active {
+  filter: brightness(0.94);
 }
 
 @keyframes lpGrowR {
@@ -27628,7 +27648,7 @@ Error generating stack: ` + x.message + `
   }
 
   // src/version.ts
-  var VERSION_NOTE = "261231 · Made by Ditto";
+  var VERSION_NOTE = "261233 · Made by Ditto";
 
   // src/Fusion.tsx
   var jsx_runtime = __toESM(require_jsx_runtime(), 1);
@@ -27791,7 +27811,7 @@ Error generating stack: ` + x.message + `
       if (!section || !el)
         return;
       const headerH = headerRef.current?.getBoundingClientRect().height ?? 0;
-      const desired = section.getBoundingClientRect().top + el.scrollTop - headerH - 8;
+      const desired = section.getBoundingClientRect().top + el.scrollTop - headerH;
       el.scrollTo({ top: Math.max(0, desired), behavior });
     }
     import_react3.useEffect(() => {
@@ -27840,7 +27860,7 @@ Error generating stack: ` + x.message + `
     const result = index && a && b ? index.lookup(a, b) : null;
     const resultUrl = result?.status === "ok" ? result.url : null;
     const showImg = resultUrl !== null && imgError !== resultUrl;
-    const statusText = !a || !b ? "選兩個 emoji" : !index ? "載入中…" : result?.status === "ok" ? showImg ? "" : "圖片載入失敗" : result?.status === "unsupported" ? "不支援這個 emoji" : "無此組合";
+    const statusText = !a || !b ? "" : !index ? "載入中…" : result?.status === "ok" ? showImg ? "" : "圖片載入失敗" : result?.status === "unsupported" ? "不支援這個 emoji" : "無此組合";
     const counterpart = slots[active === 0 ? 1 : 0];
     const compatible = import_react3.useMemo(() => index && counterpart ? new Set(index.partners(counterpart)) : null, [index, counterpart]);
     const pickerSearching = pickerQuery.trim().length > 0;
@@ -27855,7 +27875,7 @@ Error generating stack: ` + x.message + `
           return terms.every((t) => hay.includes(t));
         });
       } else if (pickerCat === "可選") {
-        items = compatible ? index.emojis.filter((e) => compatible.has(e)) : [];
+        items = compatible ? index.emojis.filter((e) => compatible.has(e)) : index.emojis;
       } else {
         const cat = PICKER_CATS.find((c) => c.label === pickerCat);
         items = (cat?.ranges ?? []).flatMap(([lo, hi]) => index.emojis.slice(lo, hi + 1));
@@ -28023,14 +28043,22 @@ Error generating stack: ` + x.message + `
                         }),
                         /* @__PURE__ */ jsx_runtime.jsx("button", {
                           type: "button",
-                          "aria-label": `${slot === 0 ? "第一個" : "第二個"} emoji ${slots[slot]}`,
+                          "aria-label": `${slot === 0 ? "第一個" : "第二個"} emoji ${slots[slot] || "未選"}`,
                           "aria-pressed": active === slot,
                           onClick: (e) => {
                             e.currentTarget.blur();
                             if (document.activeElement instanceof HTMLElement) {
                               document.activeElement.blur();
                             }
-                            setActive(slot);
+                            if (active === slot && slots[slot]) {
+                              setSlots((prev) => {
+                                const next = [...prev];
+                                next[slot] = "";
+                                return next;
+                              });
+                            } else {
+                              setActive(slot);
+                            }
                           },
                           className: `flex h-14 w-14 items-center justify-center rounded-xl border-2 bg-[var(--surface)] text-center text-[28px] leading-none outline-none ${active === slot ? "border-[var(--fusion)]" : "border-transparent"}`,
                           style: { minHeight: 56 },
@@ -28193,18 +28221,21 @@ Error generating stack: ` + x.message + `
               "aria-label": "成品區",
               ref: recipesSectionRef,
               children: [
-                /* @__PURE__ */ jsx_runtime.jsxs("h2", {
-                  className: "mb-2 mt-4 text-sm font-bold",
-                  children: [
-                    "成品區",
-                    /* @__PURE__ */ jsx_runtime.jsx("span", {
-                      className: "ml-1.5 font-normal text-[var(--dim)]",
-                      children: searched.length
-                    })
-                  ]
-                }),
                 /* @__PURE__ */ jsx_runtime.jsxs("div", {
-                  className: "relative mb-2",
+                  className: "recipes-sticky",
+                  children: [
+                    /* @__PURE__ */ jsx_runtime.jsxs("h2", {
+                      className: "mb-2 text-sm font-bold",
+                      children: [
+                        "成品區",
+                        /* @__PURE__ */ jsx_runtime.jsx("span", {
+                          className: "ml-1.5 text-xs font-normal text-[var(--dim)]",
+                          children: "長按存圖或刪除"
+                        })
+                      ]
+                    }),
+                    /* @__PURE__ */ jsx_runtime.jsxs("div", {
+                      className: "relative",
                   children: [
                     /* @__PURE__ */ jsx_runtime.jsx("input", {
                       "aria-label": "搜尋成品",
@@ -28232,7 +28263,9 @@ Error generating stack: ` + x.message + `
                       onClick: () => setQuery(""),
                       className: "absolute right-1 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[var(--dim)]",
                       style: { minHeight: 28 },
-                      children: "✕"
+                          children: "✕"
+                        })
+                      ]
                     })
                   ]
                 }),
@@ -28332,7 +28365,7 @@ Error generating stack: ` + x.message + `
       children: [
         /* @__PURE__ */ jsx_runtime.jsxs("button", {
           type: "button",
-          "aria-label": `複製 ${item.label} ${parts.join("加")}（長按下載或移除）`,
+          "aria-label": `複製 ${item.label} ${parts.join("加")}（長按存圖或移除）`,
           onClick: () => onCopy(item),
           className: "flex w-full flex-col items-center pt-0.5",
           children: [
@@ -28408,6 +28441,8 @@ Error generating stack: ` + x.message + `
                 height: menuHeight,
                 boxSizing: "border-box",
                 borderRadius: growRight ? "0 12px 12px 0" : "12px 0 0 12px",
+                borderLeft: growRight ? "1px solid var(--fusion-border)" : undefined,
+                borderRight: growRight ? undefined : "1px solid var(--fusion-border)",
                 animation: `${growRight ? "lpGrowR" : "lpGrowL"} .16s ease-out`
               },
               children: [
@@ -28415,15 +28450,17 @@ Error generating stack: ` + x.message + `
                   type: "button",
                   role: "menuitem",
                   onClick: () => void handleDownload(),
-                  className: "flex flex-1 items-center justify-center text-center text-[13px]",
+                  className: "lp-menu-btn flex flex-1 items-center justify-center text-center text-[13px]",
                   style: {
                     minHeight: 0,
                     paddingTop: 0,
                     paddingBottom: 0,
                     borderRadius: 0,
-                    borderBottom: "1px solid var(--chip)"
+                    background: "var(--fusion-bg)",
+                    color: "var(--text)",
+                    borderBottom: "1px solid var(--fusion-border)"
                   },
-                  children: "下載"
+                  children: "存圖"
                 }),
                 /* @__PURE__ */ jsx_runtime.jsx("button", {
                   type: "button",
@@ -28432,8 +28469,15 @@ Error generating stack: ` + x.message + `
                     setMenuOpen(false);
                     onRemove({ a: entry.a, b: entry.b, label: item.label });
                   },
-                  className: "flex flex-1 items-center justify-center text-center text-[13px]",
-                  style: { minHeight: 0, paddingTop: 0, paddingBottom: 0, color: "#d64545" },
+                  className: "lp-menu-btn flex flex-1 items-center justify-center text-center text-[13px]",
+                  style: {
+                    minHeight: 0,
+                    paddingTop: 0,
+                    paddingBottom: 0,
+                    borderRadius: 0,
+                    background: "color-mix(in srgb, #d64545 8%, var(--surface))",
+                    color: "#d64545"
+                  },
                   children: "移除"
                 })
               ]
